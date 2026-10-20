@@ -88,6 +88,8 @@ common:
 	# Build idnServerList.cpp through a local shim so its private logging helpers
 	# don't collide with idn.cpp during MSYS2/GCC linking.
 	ADDON_SOURCES_EXCLUDE += libs/libera-laser/libs/helios_dac/sdk/cpp/idn/idnServerList.cpp
+	# Keep the local backup of LaserCubeNetManager out of generated projects.
+	ADDON_SOURCES_EXCLUDE += libs/libera-laser/src/lasercubenet/LaserCubeNetManager_old.cpp
 
 
 	linux64:
