@@ -17,6 +17,7 @@ OutputZone :: OutputZone(ZoneId zoneid, ofRectangle sourcerect ) {
 
 //    sourceRect =sourcerect;
     zoneTransformQuad.init();
+    zoneTransformPlanar.init();
     zoneTransformQuadComplex.init();
     zoneId = zoneid;
     
@@ -102,6 +103,7 @@ bool OutputZone ::setSourceRect(const ofRectangle & rect) {
     if(zoneTransformQuad.srcRect!=rect) {
         //sourceRect = rect;
         zoneTransformQuad.updateSrc(rect);
+        zoneTransformPlanar.updateSrc(rect);
         zoneTransformQuadComplex.updateSrc(rect);
         return true;
     } else {
@@ -156,6 +158,10 @@ void OutputZone :: serialize(ofJson& json) const{
     zoneTransformQuad.serialize(zoneTransformQuadJson);
     json["zonetransformquad"] = zoneTransformQuadJson;
 
+    ofJson zoneTransformPlanarJson;
+    zoneTransformPlanar.serialize(zoneTransformPlanarJson);
+    json["zonetransformplanar"] = zoneTransformPlanarJson;
+
     zoneId.serialize(json);
     
     ofJson zoneTransformQuadComplexJson;
@@ -187,6 +193,10 @@ bool OutputZone :: deserialize(ofJson& json){
         ofJson zoneTransformQuadComplexJson = json["zonetransformquadcomplex"];
         zoneTransformQuadComplex.deserialize(zoneTransformQuadComplexJson);
     }
+    if(json.contains("zonetransformplanar")) {
+        ofJson zoneTransformPlanarJson = json["zonetransformplanar"];
+        zoneTransformPlanar.deserialize(zoneTransformPlanarJson);
+    }
     // deprecated, can delete eventually
 //    if(json.contains("zonetransform")) {
 //        ofJson zoneTransformJson = json["zonetransform"];
@@ -200,6 +210,8 @@ bool OutputZone :: deserialize(ofJson& json){
 ZoneTransformBase& OutputZone :: getZoneTransform(){
     if(transformType==2) {
         return zoneTransformQuadComplex;
+    } else if(transformType==1) {
+        return zoneTransformPlanar;
     } else {
         return zoneTransformQuad;
     }
@@ -210,6 +222,7 @@ void OutputZone :: resetAllTransforms() {
 
     zoneTransformQuadComplex.setDefault();
     zoneTransformQuad.setDefault();
+    zoneTransformPlanar.setDefault();
 }
     
     

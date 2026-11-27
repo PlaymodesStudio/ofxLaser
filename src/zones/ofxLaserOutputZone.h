@@ -8,6 +8,7 @@
 #include "ofMain.h"
 #include "ofxLaserZoneTransformQuadData.h"
 #include "ofxLaserZoneTransformQuadComplexData.h"
+#include "ofxLaserZoneTransformPlanar.h"
 #include "ofxLaserZoneId.h"
 
 namespace ofxLaser {
@@ -48,6 +49,7 @@ class OutputZone {
     ZoneTransformBase& getZoneTransform();
     void resetAllTransforms();
     ZoneTransformQuadData zoneTransformQuad;
+    ZoneTransformPlanar zoneTransformPlanar;
     ZoneTransformQuadComplexData zoneTransformQuadComplex;
 
     ofParameterGroup zoneParams;
